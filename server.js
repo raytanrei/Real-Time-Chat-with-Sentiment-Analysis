@@ -22,7 +22,7 @@ const pusher = new Pusher({
   key: process.env.PUSHER_APP_KEY,
   secret: process.env.PUSHER_APP_SECRET,
   cluster: process.env.PUSHER_APP_CLUSTER,
-  encrypted: true
+  useTLS: true
 });
 
 app.prepare()
@@ -34,7 +34,7 @@ app.prepare()
     server.use(bodyParser.json());
     server.use(bodyParser.urlencoded({ extended: true }));
     
-    server.get('*', (req, res) => {
+    server.get('/{*splat}', (req, res) => {
       return handler(req, res);
     });
     
